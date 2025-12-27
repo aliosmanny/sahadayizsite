@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAHADAYIZ | Halı Saha Maçlarını Yönetmenin En Kolay Yolu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00d084;
+            --primary-dark: #00b370;
+            --secondary-color: #1a1a2e;
+            --accent-color: #ff6b6b;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 50px rgba(0,208,132,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1589487391730-58f20eb2c308?q=80&w=2000') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,208,132,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero-text .highlight {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,208,132,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 350px;
+            height: 700px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--primary-color);
+            padding: 3rem 5%;
+            margin-top: -1px;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--white);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Toggle Section */
+        .features-section {
+            padding: 6rem 5%;
+            background: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .mode-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 4rem;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 0.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(0,208,132,0.3);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .process-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,208,132,0.3);
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Smart Rules */
+        .smart-rules {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--secondary-color), #0f0f1e);
+            color: var(--white);
+        }
+
+        .rules-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .rule-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .rule-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .rule-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .rule-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .rule-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+        }
+
+        /* Screenshots */
+        .screenshots {
+            padding: 6rem 5%;
+            background: var(--bg-light);
+        }
+
+        .screenshot-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .screenshot-btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .screenshot-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .screenshot-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .screenshot-card {
+            background: #1a1a2e;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            aspect-ratio: 9 / 20;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .screenshot-placeholder {
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .screenshot-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .screenshot-placeholder p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SAHADAYIZ</div>
+        <div class="nav-links">
+            <a href="#features">Özellikler</a>
+            <a href="#how-it-works">Nasıl Çalışır?</a>
+            <a href="#screenshots">Uygulama İçi Görüntüler</a>
+            <a href="#" class="cta-btn">Uygulamayı İndir</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Sahada Kimse <span class="highlight">Eksik Kalmasın</span></h1>
+                <p>Halı saha maçlarını organize etmek hiç bu kadar kolay olmamıştı. Takım kur, rakip bul, oyna. Tek bir uygulamadan kontrol tamamen senin elinde.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">
+                        <i class="fab fa-apple"></i> App Store
+                    </a>
+                    <a href="#" class="btn-primary">
+                        <i class="fab fa-google-play"></i> Google Play
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2>İki Farklı Deneyim, Tek Uygulama</h2>
+            <p>İster oyuncu ol maç bul, ister saha sahibi ol işini büyüt</p>
+        </div>
+
+        <div class="mode-toggle">
+            <button class="toggle-btn active" onclick="switchMode('player')">
+                <i class="fas fa-running"></i> Oyuncu Modu
+            </button>
+            <button class="toggle-btn" onclick="switchMode('business')">
+                <i class="fas fa-building"></i> İşletme Modu
+            </button>
+        </div>
+
+        <div id="player-features" class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3>Kişisel Futbol Profili</h3>
+                <p>Mevkiini seç, kullandığın ayağı belirle ve futbol karakterini oluştur. Geçmiş maç skorların ve ratinginle fark yarat.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Yakınındaki Sahaları Keşfet</h3>
+                <p>Şehrini seç, anlaşmalı sahaları listele. Boş maçlara anında katıl veya kendi takımını kurup rakip bekle.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-plus"></i>
+                </div>
+                <h3>Kolay Maç Oluşturma</h3>
+                <p>İstediğin gün ve saate maç oluştur. Private maç ile sadece arkadaşlarını davet et veya herkese açık oluşturup yeni insanlarla tanış.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Güvenli Ödeme Sistemi</h3>
+                <p>Para toplama derdine son! Herkes kendi payını uygulama üzerinden öder, maç kesinleşir. Maç sonrası yorgunlukla para toplama yok.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Sosyalleşme İmkanı</h3>
+                <p>Tek başına mı kaldın? Sorun değil! Tamamen birbirini tanımayan oyuncularla maç yap, yeni arkadaşlıklar kur.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>İstatistiklerini Takip Et</h3>
+                <p>Tüm maçların, skorların ve ratingin profil sayfanda. Gelişimini gör, hedef koy, kendini geliştir.</p>
+            </div>
+        </div>
+
+        <div id="business-features" class="features-grid hidden">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Detaylı Finans Paneli</h3>
+                <p>Haftalık ve günlük kazançlarını takip et. Hangi gün ne kadar maç yapıldığını, ne kadar gelir elde ettiğini tek ekranda gör.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Esnek Saha Yönetimi</h3>
+                <p>Saha adını, saatlik fiyatları ve özellikleri istediğin zaman güncelle. Tüm kontrol senin elinde.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Akıllı Takvim Sistemi</h3>
+                <p>Uygulama dışından aldığın maçları sisteme gir, çakışmaları önle. Tüm rezervasyonlar otomatik senkronize.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>Garantili Ödeme</h3>
+                <p>Oyuncular maçtan önce ödeme yapar. 24 saat kuralı sayesinde saha asla boş kalmaz, geliriniz garanti altında.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Rating ve Değerlendirme</h3>
+                <p>Müşteri memnuniyetini gör. İyi hizmet ver, sıralamada en üste çık, daha çok müşteri kazan.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Anlık Bildirimler</h3>
+                <p>Yeni rezervasyonlar, iptal edilen maçlar ve tüm güncellemeler anında telefonunda. Hiçbir şeyi kaçırma.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>Nasıl Çalışır?</h2>
+            <p>3 basit adımda maça hazırsın</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Kayıt Ol & Profil Oluştur</h4>
+                <p>Uygulamayı indir, hızlıca kayıt ol. Mevkiini, tercih ettiğin ayağını belirle ve futbol profilini tamamla.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Maç Bul veya Oluştur</h4>
+                <p>Yakınındaki sahaları keşfet, uygun maçlara katıl. Ya da kendi maçını oluştur, takımını kur.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Öde & Sahaya Çık</h4>
+                <p>Payını güvenle öde, maç kesinleşsin. Belirlenen gün ve saatte sahaya çık, keyifle oyna!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="smart-rules">
+        <div class="section-header">
+            <h2 style="color: white;">Akıllı Rezervasyon Sistemi</h2>
+            <p style="color: rgba(255,255,255,0.8);">Hem oyuncuları hem de saha sahiplerini koruyan güvenli sistem</p>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h4>24 Saat Kuralı</h4>
+                <p>Maça 24 saat kalana kadar en az 2 kişi ödeme yapmalıdır. Aksi halde saha otomatik olarak boşa çıkar ve başka oyunculara açılır. Böylece sahalar boş kalmaz.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Depozito Güvencesi</h4>
+                <p>Ödenen tutarlar depozito sayılır. Diğer oyuncular maça gelmese bile işletme sahibi asla mağdur olmaz, geliri garanti altındadır.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h4>Otomatik Ödeme</h4>
+                <p>Herkes kendi payını uygulama üzerinden öder. Maç sonrası yorgunken para toplama, "ben sonra veririm" durumlarına son!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="screenshots" id="screenshots">
+        <div class="section-header">
+            <h2>Uygulamadan Görüntüler</h2>
+            <p>Kullanıcı dostu arayüz ile her şey parmaklarının ucunda</p>
+        </div>
+
+        <div class="screenshot-grid">
+            <div class="screenshot-card">
+                <img src="girissayfa.jpeg" alt="Giriş Sayfası">
+            </div>
+
+            <div class="screenshot-card">
+                <img src="mainscreen.jpeg" alt="Ana Ekran">
+            </div>
+
+            <div class="screenshot-card">
+                <img src="halisahalar.jpeg" alt="Halı Sahalar">
+            </div>
+
+            <div class="screenshot-card">
+                <img src="lobi.jpeg" alt="Lobi">
+            </div>
+
+            <div class="screenshot-card">
+                <img src="adminmactakvim.jpeg" alt="Admin Maç Takvimi">
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Hemen İndirin, Maça Başlayın!</h2>
+        <p>Binlerce oyuncu ve yüzlerce saha sizi bekliyor</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn-white">
+                <i class="fab fa-apple"></i> App Store'dan İndir
+            </a>
+            <a href="#" class="btn-white">
+                <i class="fab fa-google-play"></i> Google Play'den İndir
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>SAHADAYIZ</h3>
+                <p>Halı saha maçlarını organize etmenin en kolay ve modern yolu. Hem oyuncular hem de saha sahipleri için tasarlandı.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Ürün</h4>
+                <ul>
+                    <li><a href="#features">Özellikler</a></li>
+                    <li><a href="#how-it-works">Nasıl Çalışır?</a></li>
+                    <li><a href="#screenshots">Uygulama İçi Görüntüler</a></li>
+                    <li><a href="#">Fiyatlandırma</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Destek</h4>
+                <ul>
+                    <li><a href="#">Yardım Merkezi</a></li>
+                    <li><a href="#">SSS</a></li>
+                    <li><a href="#">İletişim</a></li>
+                    <li><a href="#">Geri Bildirim</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Şirket</h4>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Kariyer</a></li>
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                    <li><a href="#">Kullanım Koşulları</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 SAHADAYIZ. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchMode(mode) {
+            const playerFeatures = document.getElementById('player-features');
+            const businessFeatures = document.getElementById('business-features');
+            const toggleBtns = document.querySelectorAll('.mode-toggle .toggle-btn');
+
+            if (mode === 'player') {
+                playerFeatures.classList.remove('hidden');
+                businessFeatures.classList.add('hidden');
+                toggleBtns[0].classList.add('active');
+                toggleBtns[1].classList.remove('active');
+            } else {
+                playerFeatures.classList.add('hidden');
+                businessFeatures.classList.remove('hidden');
+                toggleBtns[0].classList.remove('active');
+                toggleBtns[1].classList.add('active');
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
